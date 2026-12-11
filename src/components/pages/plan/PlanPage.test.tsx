@@ -77,6 +77,7 @@ describe('PlanPage', () => {
         renderAt('/plan');
         await user.click(await screen.findByRole('button', {name: /share/i}));
         await user.click(screen.getByRole('button', {name: 'Copy link'}));
+        await screen.findByRole('button', {name: 'Copied'});
         const link = await navigator.clipboard.readText();
 
         cleanup();

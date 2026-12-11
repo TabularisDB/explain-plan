@@ -6,8 +6,9 @@
         "typecheck": "tsc --noEmit"
     },
     "devDependencies": {
-        "@cloudflare/workers-types": "5.20261109.1",
+        "@cloudflare/workers-types": "5.20261202.1",
+        "@types/node": "24.19.4",
         "typescript": "6.0.3",
-        "wrangler": "4.159.0"
+        "wrangler": "4.171.0"
     }
 }
