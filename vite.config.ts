@@ -2,7 +2,7 @@
 import {defineConfig, type Plugin, type HtmlTagDescriptor} from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import seo from './seo.config.json';
+import seo from './seo.config.json' with {type: 'json'};
 
 function seoPlugin(): Plugin {
     return {
