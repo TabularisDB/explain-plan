@@ -38,6 +38,7 @@ updates:
           test-tooling:
               patterns:
                   - 'vitest'
+                  - '@vitest/coverage-v8'
                   - 'jsdom'
                   - '@testing-library/*'
 
