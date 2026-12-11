@@ -63,6 +63,10 @@ function seoPlugin(): Plugin {
 }
 
 export default defineConfig({
+    resolve: {
+        // The published TSX entry exports the editor directly. The CommonJS entry wraps it in {default}.
+        alias: {'react-simple-code-editor': 'react-simple-code-editor/src/index.tsx'},
+    },
     plugins: [react(), tailwindcss(), seoPlugin()],
     server: {
         proxy: {

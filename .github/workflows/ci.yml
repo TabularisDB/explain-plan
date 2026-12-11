@@ -20,6 +20,15 @@ jobs:
             - run: pnpm install --frozen-lockfile
             - run: pnpm test:coverage
             - run: pnpm build
+            - name: Check that the production editor renders in Chrome
+              run: |
+                  python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+                  trap 'kill "$!"' EXIT
+                  curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ -o /dev/null
+                  timeout 90s google-chrome --headless --no-first-run --disable-gpu --disable-background-networking \
+                      --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1" \
+                      --virtual-time-budget=5000 --dump-dom http://127.0.0.1:4173/ > "$RUNNER_TEMP/home.html"
+                  grep -q '<textarea' "$RUNNER_TEMP/home.html"
             - run: pnpm --filter explain-share typecheck
 
     # Dependabot PRs for the tabularis-explain group (our own parser packages)
