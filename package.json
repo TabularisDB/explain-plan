@@ -52,7 +52,7 @@
         "prettier": "3.10.2",
         "sass-embedded": "1.108.2",
         "tailwindcss": "4.3.5",
-        "typescript": "6.0.3",
+        "typescript": "7.0.2",
         "vite": "8.4.1",
         "vitest": "5.1.2"
     }
